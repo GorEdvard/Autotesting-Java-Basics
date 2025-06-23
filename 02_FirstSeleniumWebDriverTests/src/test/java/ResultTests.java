@@ -1,7 +1,7 @@
 import org.junit.Assert;
 import org.junit.Test;
 
-public class TestResults {
+public class ResultTests {
   @Test
   public void testLowerBoundMark2() {
     var actualResult = getMarkResult(0);
