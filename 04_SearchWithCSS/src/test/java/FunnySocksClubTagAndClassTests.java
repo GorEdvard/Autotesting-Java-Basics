@@ -1,0 +1,40 @@
+
+import org.junit.AfterClass;
+import org.junit.Assert;
+import org.junit.BeforeClass;
+import org.junit.Test;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class FunnySocksClubTagAndClassTests {
+  private static WebDriver driver;
+  private By emailLocator = By.cssSelector("input.form-input.input-data");
+  private By passwordLocator = By.cssSelector("input.form-input.password");
+  private By buttonLocator = By.cssSelector("button.form-submit");
+  private By errorTextLocator = By.cssSelector("pre.form-error-password-email");
+
+  @BeforeClass
+  public static void setUp() {
+    System.setProperty("webdriver.chrome.driver", "drivers\\chromedriver.exe");
+    driver = new ChromeDriver();
+  }
+
+  @AfterClass
+  public static void tearDown() {
+    driver.quit();
+  }
+
+  @Test
+  public void validateLoginForm() {
+    driver.navigate().to("https://qajava.skillbox.ru/module04/homework/auth/changed.html");
+    driver.findElement(emailLocator).sendKeys("@");
+    driver.findElement(passwordLocator).sendKeys("123");
+    driver.findElement(buttonLocator).click();
+    Assert.assertTrue("Не отобразился текст с ошибкой: Некорректный email или пароль",
+        driver.findElement(this.errorTextLocator).isDisplayed());
+    Assert.assertEquals("Текст ошибки не соответсвует ",
+        "Некорректный email или пароль",
+        driver.findElement(this.errorTextLocator).getText());
+  }
+}
