@@ -1,6 +1,8 @@
 
+import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Assert;
+import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import org.openqa.selenium.By;
@@ -8,20 +10,20 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
 public class FunnySocksClubCssIdSelectorTests {
-  private static WebDriver driver;
+  private WebDriver driver;
   private By emailLocator = By.cssSelector("#email");
   private By passwordLocator = By.cssSelector("#password");
   private By buttonLocator = By.cssSelector("#submit");
   private By errorTextLocator = By.cssSelector("#error");
 
-  @BeforeClass
-  public static void setUp() {
+  @Before
+  public void setUp() {
     System.setProperty("webdriver.chrome.driver", "drivers\\chromedriver.exe");
     driver = new ChromeDriver();
   }
 
-  @AfterClass
-  public static void tearDown() {
+  @After
+  public void tearDown() {
     driver.quit();
   }
 

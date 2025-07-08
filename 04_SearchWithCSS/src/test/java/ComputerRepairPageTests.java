@@ -1,6 +1,8 @@
 
+import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Assert;
+import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import org.openqa.selenium.By;
@@ -8,7 +10,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
 public class ComputerRepairPageTests {
-  private static WebDriver driver;
+  private WebDriver driver;
   private By nameLocator = By.cssSelector(".data.text");
   private By emailLocator = By.cssSelector(".data.field");
   private By textLocator = By.cssSelector(".field.text");
@@ -22,14 +24,14 @@ public class ComputerRepairPageTests {
   private By callMasterButtonLocator = By.cssSelector(".form-submit");
   private By resultLocator = By.cssSelector(".form-result-description");
 
-  @BeforeClass
-  public static void setUp() {
+  @Before
+  public void setUp() {
     System.setProperty("webdriver.chrome.driver", "drivers\\chromedriver.exe");
     driver = new ChromeDriver();
   }
 
-  @AfterClass
-  public static void tearDown() {
+  @After
+  public void tearDown() {
     driver.quit();
   }
 

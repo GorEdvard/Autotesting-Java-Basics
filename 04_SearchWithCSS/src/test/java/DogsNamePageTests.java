@@ -1,6 +1,8 @@
 
+import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Assert;
+import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import org.openqa.selenium.By;
@@ -8,20 +10,20 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
 public class DogsNamePageTests {
-  private static WebDriver driver;
+  private WebDriver driver;
   private By emailLocator = By.name("email");
   private By sendMeLocator = By.id("sendMe");
   private By resultEmailLocator = By.className("your-email");
   private By radioButtonGirlLocator = By.id("girl");
 
-  @BeforeClass
-  public static void setUp() {
+  @Before
+  public void setUp() {
     System.setProperty("webdriver.chrome.driver", "drivers\\chromedriver.exe");
     driver = new ChromeDriver();
   }
 
-  @AfterClass
-  public static void tearDown() {
+  @After
+  public void tearDown() {
     driver.quit();
   }
 
