@@ -10,12 +10,9 @@ import org.openqa.selenium.chrome.ChromeDriver;
 public class FindNeededElementsTest {
   private WebDriver driver;
 
-  private final By firstLocator = By.cssSelector("section.header > div > p");
-  private final By secondLocator = By.cssSelector("section.header > p:nth-of-type(1)");
-  private final By thirdLocator = By.cssSelector("section.header > p:nth-of-type(2)");
-  private final By fourthLocator = By.cssSelector("main>div.mainText.text a");
-  private final By fifthLocator = By.cssSelector("div.text>a");
-  private final By sixthLocator = By.cssSelector("section>div.text:nth-of-type(2)>a");
+  private final By pTagsLocator = By.cssSelector("section.header p");
+  private final By sectionLinksWithoutThirdLocator = By.cssSelector("section .mainText a, section > div.text > a:first-of-type");
+  private final By currentYearLinkLocator = By.cssSelector("div.text:nth-of-type(2) > a");
 
 
 
@@ -33,11 +30,8 @@ public class FindNeededElementsTest {
   @Test
   public void testOne() {
     driver.navigate().to("");
-    driver.findElement(firstLocator);
-    driver.findElement(secondLocator);
-    driver.findElement(thirdLocator);
-    driver.findElement(fourthLocator);
-    driver.findElement(fifthLocator);
-    driver.findElement(sixthLocator);
+    driver.findElement(pTagsLocator);
+    driver.findElement(sectionLinksWithoutThirdLocator);
+    driver.findElement(currentYearLinkLocator);
   }
 }
