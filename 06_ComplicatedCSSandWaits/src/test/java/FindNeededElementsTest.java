@@ -10,7 +10,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 public class FindNeededElementsTest {
   private WebDriver driver;
 
-  private final By pTagsLocator = By.cssSelector(".header p");
+  private final By pTagsLocator = By.cssSelector("p");
   private final By sectionLinksWithoutThirdLocator = By.cssSelector("div.text>a");
   private final By currentYearLinkLocator = By.cssSelector("div.text:nth-of-type(2) > a");
 
