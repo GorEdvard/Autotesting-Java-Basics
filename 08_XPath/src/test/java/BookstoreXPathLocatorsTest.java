@@ -23,11 +23,22 @@ public class BookstoreXPathLocatorsTest {
 
   @Test
   public void testBookstorePageLocators() {
+//    1.Ссылка «О магазине» в футере.
     var aboutUsLink = By.xpath("//a[@test-info='about-us']");
+
+//    2.Заголовок «Бестселлеры».
     var bestsellersTitle = By.xpath("(//li)[3]");
+
+//    3. Строка поиска.
     var searchInput = By.xpath("//input");
+
+//    4. Итоговая сумма заказа в корзине.
     var cartTotalAmount = By.xpath("//div[@id='total']");
+
+//    5. Заголовок «Ваш заказ: в корзине.
     var yourOrderTitle = By.xpath("(//div[text()='Ваш заказ: '])");
+
+//    6. Кнопка «Отменить» на странице поиска.
     var cancelButton = By.xpath("//button[@class='filter-button']");
 
 
