@@ -29,7 +29,7 @@ public class OnlineInstituteXPathLocatorsTest {
 
 //   2. Элемент с учебным периодом последнего курса.
     var lastCoursePeriod = By.xpath(
-        "((//div[@class='baseCard__wrapper'])[8]//p)[3]");
+        "(//div[@class='baseCondition'])[last()]/p");
 
 //   3. Необязательное задание. Все div, которые являются непосредственными родителями для ссылок с href='#'.
     var parentDivsOfHashLinks = By.xpath("//a[@href='#']/parent::div");
